@@ -9,6 +9,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("ddcutil setvcp 10 - 10"))
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("ddcutil setvcp 10 + 10"))
 
 hl.bind(main_mod .. " + R", hl.dsp.exec_cmd("handy --toggle-transcription"))
+hl.bind(main_mod .. " + P", hl.dsp.exec_cmd([[sh -c 'area=$(slurp) || exit; grim -g "$area" - | wl-copy']]))
 
 hl.bind(main_mod .. " + T", hl.dsp.exec_cmd("ghostty"))
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd("zen-browser"))

@@ -3,7 +3,7 @@ import { Astal } from "ags/gtk4";
 import Gtk from "gi://Gtk?version=4.0";
 import { createPoll } from "ags/time";
 import { execAsync } from "ags/process";
-import { Accessor, createBinding, createState, For } from "ags";
+import { Accessor, createBinding, createState } from "ags";
 import Hyprland from "gi://AstalHyprland";
 import { System } from "./system";
 import { RightPanel } from "./panel";
@@ -13,15 +13,12 @@ import css from "./style.css";
 const hyprland = Hyprland.get_default();
 
 function Workspaces() {
-  const workspaces = createBinding(hyprland, "workspaces").as((items) =>
-    [...items].sort((a, b) => a.id - b.id),
-  );
+  const workspaces = [1, 2, 3, 4, 5].map((id) => ({ id, name: String(id) }));
   const focusedWorkspace = createBinding(hyprland, "focusedWorkspace");
 
   return (
     <box class="workspaces">
-      <For each={workspaces}>
-        {(workspace) => (
+      {workspaces.map((workspace) => (
           <button
             label={workspace.name}
             class={focusedWorkspace.as((focused) => (focused.id === workspace.id ? "active" : ""))}
@@ -53,8 +50,7 @@ function Workspaces() {
               self.add_controller(gesture);
             }}
           />
-        )}
-      </For>
+      ))}
     </box>
   );
 }
