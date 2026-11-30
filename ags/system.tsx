@@ -4,6 +4,7 @@ import { createPoll } from "ags/time";
 import Battery from "gi://AstalBattery";
 import Bluetooth from "gi://AstalBluetooth";
 import Network from "gi://AstalNetwork";
+import NM from "gi://NM?version=1.0";
 import Wp from "gi://AstalWp";
 import { fetchBrightness } from "./brightness";
 
@@ -95,6 +96,12 @@ function BluetoothStatus({ onClicked }: PanelTriggerProps) {
 
 function NetworkStatus({ onClicked }: PanelTriggerProps) {
   const network = Network.get_default();
+  const vpnConnected = createPoll(false, 2000, () =>
+    network.client.get_active_connections().some((connection) =>
+      connection.get_state() === NM.ActiveConnectionState.ACTIVATED &&
+      ["vpn", "wireguard", "tun"].includes(connection.get_connection_type())
+    )
+  );
   const enabled = createBinding(network, "wifi", "enabled");
   const state = createBinding(network, "wifi", "state");
   const connected = createComputed(() =>
@@ -102,7 +109,8 @@ function NetworkStatus({ onClicked }: PanelTriggerProps) {
   );
   const text = createComputed(() => {
     if (enabled() !== true) return "wifi off";
-    return connected() ? "wifi" : "wifi offline";
+    if (!connected()) return "wifi offline";
+    return vpnConnected() ? "wifi[vpn]" : "wifi";
   });
   const className = createComputed(() =>
     enabled() === true && !connected() ? "module disconnected" : "module"
