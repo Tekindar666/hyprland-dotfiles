@@ -146,13 +146,6 @@ done
 
 link_path "$SCRIPT_DIR/ags" "$HOME/.config/ags"
 
-link_path \
-    "$SCRIPT_DIR/.config/fcitx5/conf/classicui.conf" \
-    "$HOME/.config/fcitx5/conf/classicui.conf"
-link_path \
-    "$SCRIPT_DIR/.local/share/fcitx5/themes/nordic" \
-    "$HOME/.local/share/fcitx5/themes/nordic"
-
 if [[ "$SKIP_SDDM" == false ]]; then
     install_sddm_theme
 fi
